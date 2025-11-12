@@ -1,0 +1,65 @@
+graph TB
+    subgraph "User Interface Layer"
+        USER[User Input<br/>Natural Language Query]
+        OUTPUT[Agent Response<br/>Results & Visualizations]
+    end
+
+    subgraph "Agent Core"
+        ORCHESTRATOR[Agent Orchestrator<br/>Query Understanding & Planning]
+        LLM[LLM Engine<br/>Claude/GPT API<br/>Code Generation]
+        MEMORY[Conversation Memory<br/>Context & History]
+    end
+
+    subgraph "Execution Environment"
+        REPL[Python REPL<br/>Code Executor]
+        SANDBOX[Sandboxed Environment<br/>Safe Execution]
+    end
+
+    subgraph "Data Science Tools"
+        PANDAS[Pandas<br/>Data Manipulation]
+        NUMPY[NumPy<br/>Numerical Computing]
+        SKLEARN[Scikit-learn<br/>ML Models]
+        VIZ[Visualization<br/>Matplotlib/Seaborn/Plotly]
+        STATS[Statistics<br/>SciPy/StatsModels]
+    end
+
+    subgraph "Data Layer"
+        DATASTORE[Data Storage<br/>CSV/JSON/Database]
+        CACHE[Result Cache<br/>Computed Results]
+    end
+
+    subgraph "Safety & Validation"
+        VALIDATOR[Code Validator<br/>Security Checks]
+        ERROR[Error Handler<br/>Graceful Failures]
+    end
+
+    USER -->|Query| ORCHESTRATOR
+    ORCHESTRATOR -->|Context| MEMORY
+    ORCHESTRATOR -->|Generate Code| LLM
+    LLM -->|Python Code| VALIDATOR
+    VALIDATOR -->|Validated Code| REPL
+    VALIDATOR -->|Invalid| ERROR
+    
+    REPL --> SANDBOX
+    SANDBOX --> PANDAS
+    SANDBOX --> NUMPY
+    SANDBOX --> SKLEARN
+    SANDBOX --> VIZ
+    SANDBOX --> STATS
+    
+    PANDAS <--> DATASTORE
+    REPL <--> CACHE
+    
+    REPL -->|Results| ORCHESTRATOR
+    ERROR -->|Error Info| ORCHESTRATOR
+    ORCHESTRATOR -->|Format Response| OUTPUT
+    OUTPUT -->|Display| USER
+    
+    MEMORY -.->|Update| ORCHESTRATOR
+
+    style USER fill:#e1f5ff
+    style OUTPUT fill:#e1f5ff
+    style ORCHESTRATOR fill:#fff4e1
+    style LLM fill:#ffe1f5
+    style REPL fill:#f0e1ff
+    style DATASTORE fill:#e1ffe1
